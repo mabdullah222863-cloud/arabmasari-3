@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arab Masari | Premium men's tops and bottoms</title>
+<meta name="description" content="Arab Masari full website in one index file: Home, Tops, Bottoms, Product, Contact Us, Cart, Checkout and Order Now.">
+<meta name="theme-color" content="#13231d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#13231d;--pine2:#1d3a2d;--gold:#c8a96b;--gold2:#e6cc90;--cream:#f7f1df;--ink:#1c2420}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#fffdf7}
+a{color:inherit}.topbar{background:#0e1a15;color:var(--gold2);text-align:center;font:italic 500 1.05rem "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;padding:9px 16px}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#fffaf0,#f7f1df);border-bottom:1px solid rgba(200,169,107,.6)}
+.header-in{max-width:1280px;margin:auto;padding:12px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--pine);font:600 1.5rem "Cormorant Garamond",Georgia,serif;letter-spacing:.06em}
+.mark{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#a8873f;font-size:1rem;background:radial-gradient(circle at 30% 25%,rgba(230,204,144,.4),transparent 70%)}
+nav{display:flex;align-items:center;gap:8px}nav a{text-decoration:none;padding:.55em 1em;font:500 1.25rem "Cormorant Garamond",Georgia,serif;color:var(--pine)}nav a:hover{color:#a8873f}
+.cart-btn{border:0;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a8873f);border-radius:999px;padding:.65em 1.25em;font:700 .92rem Manrope,sans-serif;cursor:pointer}
+.cart-count{background:var(--pine);color:var(--gold2);border-radius:999px;padding:2px 8px;margin-left:6px}
+.wrap{max-width:1280px;margin:auto;padding:0 clamp(16px,4vw,48px) 72px}
+.hero{background:linear-gradient(160deg,var(--pine),var(--pine2));color:#f4eee3;border-radius:0 0 28px 28px;padding:clamp(44px,7vw,88px) clamp(20px,5vw,64px);margin:0 calc(50% - 50vw) 42px;text-align:center}
+.kicker{color:var(--gold2);letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+.hero h1,.hero h2{font:500 clamp(2.3rem,5vw,3.8rem)/1.1 "Cormorant Garamond",Georgia,serif;margin:.35em 0 .3em}
+.hero p{max-width:650px;margin:auto;opacity:.9;line-height:1.65}
+.actions{display:flex;gap:10px;margin-top:8px}.hero .actions{max-width:460px;margin:26px auto 0}
+.btn{flex:1;text-align:center;text-decoration:none;padding:.72em 1em;border-radius:999px;font:700 .92rem Manrope,sans-serif;cursor:pointer;border:1px solid var(--pine);background:#fff;color:var(--pine)}
+.btn.solid{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a8873f);border-color:transparent;color:#16140d}
+.btn.light{background:transparent;color:#f4eee3;border-color:var(--gold)}
+.section-title{font:600 clamp(1.8rem,3.4vw,2.5rem)/1.15 "Cormorant Garamond",Georgia,serif;color:var(--pine);text-align:center;margin:52px 0 26px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+.chip{border:1px solid var(--gold);background:transparent;color:var(--pine);padding:.55em 1.3em;border-radius:999px;font:600 .92rem Manrope,sans-serif;cursor:pointer}
+.chip.on{background:var(--pine);color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.card{background:#fff;border:1px solid #e7ddc8;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(19,35,29,.16)}
+.card .img{display:block;aspect-ratio:4/5;background:linear-gradient(160deg,#e9e0cb,#d8c8a4);overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card-body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{color:#a8873f;font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.card h3{font:600 1.45rem/1.15 "Cormorant Garamond",Georgia,serif;margin:0}.card h3 a{text-decoration:none;color:var(--pine)}
+.desc{font-size:.92rem;line-height:1.55;color:#4c564f;margin:0;flex:1}.price{font-weight:700;color:var(--pine)}.sizes{font-size:.82rem;color:#6b756d}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.meta div{background:#faf6ec;border:1px solid #e7ddc8;border-radius:14px;padding:16px;line-height:1.55}.meta b{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#a8873f;margin-bottom:5px}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,56px);align-items:start}
+.info{background:linear-gradient(160deg,var(--pine),var(--pine2));color:#f4eee3;border-radius:22px;padding:30px;line-height:1.7}.info h3{font:600 1.8rem "Cormorant Garamond",Georgia,serif;color:var(--gold2);margin:0 0 12px}
+form.panel{background:#fff;border:1px solid #e7ddc8;border-radius:22px;padding:28px;display:grid;gap:15px}
+label{font-weight:600;font-size:.9rem;color:var(--pine);display:grid;gap:7px}input,textarea,select{border:1px solid #cfc3a5;border-radius:12px;padding:11px 13px;font:400 1rem Manrope,sans-serif;width:100%}
+footer{background:var(--pine);color:#f4eee3;text-align:center;padding:38px 20px;line-height:1.7}footer a{color:var(--gold2);text-decoration:none;margin:0 10px}
+.modal{position:fixed;inset:0;z-index:99;background:rgba(10,18,14,.72);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px}.modal.on{display:flex}
+.modal-box{background:#fffdf7;border-radius:24px;max-width:580px;width:100%;padding:28px}.modal-head{display:flex;justify-content:space-between;gap:16px}.modal-head h3{font:600 1.9rem/1.1 "Cormorant Garamond",Georgia,serif;color:var(--pine);margin:0}
+.x{border:1px solid #cfc3a5;background:#fff;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opt{border:1px solid #cfc3a5;background:#fff;border-radius:999px;padding:.45em 1.1em;font:600 .9rem Manrope,sans-serif;cursor:pointer}.opt.on{background:var(--pine);color:var(--gold2)}
+.label{font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);margin-bottom:9px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.msg{font-weight:600;line-height:1.6}.msg.ok{color:#24501f}.msg.err{color:#7a241c}
+.detail-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:#e9e0cb}
+@media(max-width:820px){nav a{padding:.5em .45em;font-size:1.05rem}.logo{font-size:1.15rem}.contact{grid-template-columns:1fr}.actions{flex-direction:column}.hero .actions{flex-direction:row}}
+@media(max-width:560px){.row{grid-template-columns:1fr}nav a.hide{display:none}}
+.img-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;min-height:220px;background:linear-gradient(145deg,#123528,#1d4d38);color:#e8c877;text-align:center;padding:24px;box-sizing:border-box}
+.img-fallback b{font-size:22px;letter-spacing:.04em}.img-fallback small{color:#f5efe0;letter-spacing:.28em;text-transform:uppercase;font-size:11px}
+
+
+/* ===== Arab Masari Premium Look ===== */
+body{background:linear-gradient(180deg,#fffdf7,#fbf6ea 40%,#fffdf7)}
+.topbar{background:linear-gradient(90deg,#0b1611,#1d3a2d,#0b1611);letter-spacing:.14em;text-transform:uppercase;font:600 .72rem Manrope,sans-serif;padding:11px 16px}
+header{background:rgba(255,250,240,.88);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(19,35,29,.10);border-bottom:1px solid rgba(200,169,107,.45)}
+.logo{letter-spacing:.14em;text-transform:uppercase;font-size:1.35rem}
+.mark{box-shadow:0 0 0 5px rgba(200,169,107,.14),inset 0 0 0 1px rgba(200,169,107,.5)}
+nav a{position:relative;letter-spacing:.05em}
+nav a:after{content:"";position:absolute;left:1em;right:1em;bottom:2px;height:1px;background:linear-gradient(90deg,transparent,#c8a96b,transparent);transform:scaleX(0);transition:transform .3s}
+nav a:hover:after{transform:scaleX(1)}
+.cart-btn{box-shadow:0 10px 24px rgba(168,135,63,.35);transition:transform .25s,box-shadow .25s}
+.cart-btn:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(168,135,63,.42)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 50% -10%,rgba(230,204,144,.30),transparent 60%),radial-gradient(700px 380px at 85% 110%,rgba(200,169,107,.20),transparent 60%),linear-gradient(160deg,#0d1c15,#13231d 45%,#1d3a2d);border-radius:0 0 44px 44px;box-shadow:0 34px 70px rgba(19,35,29,.28)}
+.hero:before{content:"";position:absolute;inset:18px;border:1px solid rgba(230,204,144,.28);border-radius:32px;pointer-events:none}
+.hero h1,.hero h2{font-size:clamp(2.8rem,6vw,4.8rem);letter-spacing:.01em;text-shadow:0 12px 34px rgba(0,0,0,.35)}
+.hero p{font-size:1.06rem}
+.kicker:before,.kicker:after{content:"—";margin:0 .7em;color:rgba(230,204,144,.65)}
+.btn{transition:transform .25s,box-shadow .25s,background .25s;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem;padding:.95em 1.2em}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{box-shadow:0 14px 30px rgba(168,135,63,.38)}
+.section-title{position:relative;padding-bottom:18px;letter-spacing:.02em}
+.section-title:after{content:"";position:absolute;left:50%;bottom:0;width:110px;height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#c8a96b,transparent)}
+.chip{transition:all .25s;background:rgba(255,255,255,.7)}
+.chip:hover{border-color:#a8873f;transform:translateY(-1px)}
+.chip.on{box-shadow:0 12px 26px rgba(19,35,29,.25)}
+.card{border:1px solid rgba(200,169,107,.35);border-radius:26px;box-shadow:0 14px 36px rgba(19,35,29,.08)}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 58px rgba(19,35,29,.20)}
+.card .img img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img img{transform:scale(1.07)}
+.card-body{padding:22px 22px 24px}
+.card h3{font-size:1.6rem}
+.price{font-size:1.08rem;letter-spacing:.02em}
+.meta div{border-radius:20px;background:linear-gradient(160deg,#fffaf0,#f7f1df);box-shadow:0 12px 28px rgba(19,35,29,.07);padding:22px}
+.info{border-radius:28px;box-shadow:0 26px 54px rgba(19,35,29,.25);background:radial-gradient(500px 260px at 80% 0%,rgba(230,204,144,.25),transparent 60%),linear-gradient(160deg,#0d1c15,#1d3a2d)}
+form.panel{border-radius:28px;box-shadow:0 22px 48px rgba(19,35,29,.10);border-color:rgba(200,169,107,.4)}
+input,textarea,select{border-radius:14px;background:#fffdf8}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(200,169,107,.55);border-color:#c8a96b}
+footer{background:radial-gradient(700px 300px at 50% 0%,rgba(230,204,144,.18),transparent 60%),linear-gradient(180deg,#13231d,#0b1611);padding:54px 20px}
+.modal-box{border-radius:30px;box-shadow:0 36px 80px rgba(0,0,0,.35);border:1px solid rgba(200,169,107,.45)}
+.trustbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:-18px 0 8px}
+.trustbar div{background:rgba(255,255,255,.86);border:1px solid rgba(200,169,107,.45);border-radius:18px;padding:18px 20px;text-align:center;box-shadow:0 14px 32px rgba(19,35,29,.08)}
+.trustbar b{display:block;font:600 1.25rem "Cormorant Garamond",Georgia,serif;color:#13231d;letter-spacing:.03em}
+.trustbar span{font-size:.86rem;color:#6b756d}
+.collection{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:54px}
+.collection a{position:relative;overflow:hidden;border-radius:28px;padding:42px 34px;text-decoration:none;color:#f4eee3;background:radial-gradient(500px 260px at 85% 0%,rgba(230,204,144,.28),transparent 60%),linear-gradient(150deg,#13231d,#1d3a2d);box-shadow:0 24px 50px rgba(19,35,29,.22);transition:transform .3s}
+.collection a:hover{transform:translateY(-5px)}
+.collection small{color:#e6cc90;letter-spacing:.28em;text-transform:uppercase;font-weight:700;font-size:.72rem}
+.collection h3{font:600 clamp(1.9rem,3.4vw,2.7rem)/1.1 "Cormorant Garamond",Georgia,serif;margin:.3em 0 .25em}
+.collection p{opacity:.88;line-height:1.6;margin:0}
+@media(max-width:760px){.collection{grid-template-columns:1fr}.hero:before{inset:10px;border-radius:26px}}
+
+
+.page{display:none}.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav a.on{color:#a8873f}nav a.on:after{transform:scaleX(1)}
+.page-hero{margin-bottom:42px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:start;margin-top:36px}
+.detail .detail-img{border-radius:28px;box-shadow:0 26px 54px rgba(19,35,29,.18)}
+.detail h1{font:600 clamp(2.2rem,4.5vw,3.4rem)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--pine);margin:.2em 0}
+.crumbs{font-size:.88rem;color:#6b756d;margin-top:28px}.crumbs a{color:#a8873f;text-decoration:none}
+.cart-item{display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid rgba(200,169,107,.4);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 12px 28px rgba(19,35,29,.07)}
+.cart-item img,.cart-item .img-fallback{width:86px;height:104px;object-fit:cover;border-radius:14px;min-height:0;padding:8px}
+.cart-item h4{margin:0 0 5px;font:600 1.3rem "Cormorant Garamond",Georgia,serif;color:var(--pine)}
+.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid #cfc3a5;border-radius:999px;padding:4px 10px}
+.qty button{border:0;background:none;font-size:1.1rem;cursor:pointer}
+.remove{border:0;background:none;color:#7a241c;cursor:pointer;font-weight:600}
+.summary{background:linear-gradient(160deg,#fffaf0,#f7f1df);border:1px solid rgba(200,169,107,.5);border-radius:24px;padding:26px;line-height:1.9}
+.empty{text-align:center;padding:64px 20px;background:#fff;border:1px dashed rgba(200,169,107,.7);border-radius:24px}
+.plugin-bar{margin-top:54px;background:radial-gradient(600px 280px at 85% 0%,rgba(230,204,144,.25),transparent 60%),linear-gradient(150deg,#13231d,#1d3a2d);color:#f4eee3;border-radius:28px;padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;box-shadow:0 24px 50px rgba(19,35,29,.22)}
+.plugin-bar h3{font:600 1.9rem "Cormorant Garamond",Georgia,serif;color:var(--gold2);margin:0 0 6px}
+.plugin-bar p{margin:0;opacity:.9;line-height:1.6;max-width:620px}
+.plugin-bar .btn{flex:none;padding:1em 1.8em}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--pine);color:var(--gold2);padding:14px 26px;border-radius:999px;font-weight:600;box-shadow:0 20px 44px rgba(0,0,0,.3);transition:transform .35s;z-index:120}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:820px){.detail{grid-template-columns:1fr}.cart-item{grid-template-columns:64px 1fr}.cart-item .cart-side{grid-column:2}}
+</style>
+<style id="full-az">
+.slider{position:relative;border-radius:0 0 44px 44px;overflow:hidden;margin:0 calc(50% - 50vw) 0;min-height:520px;background:#13231d}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;align-items:center}
+.slide.on{opacity:1;position:relative}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.slide .slide-in{position:relative;z-index:2;max-width:1280px;margin:auto;padding:90px clamp(20px,5vw,64px);color:#f4eee3;width:100%}
+.slide h1{font:500 clamp(2.8rem,6vw,4.8rem)/1.08 "Cormorant Garamond",Georgia,serif;margin:.3em 0;text-shadow:0 12px 34px rgba(0,0,0,.4)}
+.slide p{max-width:560px;line-height:1.65;opacity:.95}
+.slide .actions{max-width:460px;margin-top:26px}
+.dots{position:absolute;z-index:3;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
+.dots button{width:11px;height:11px;border-radius:50%;border:1px solid #e6cc90;background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:#e6cc90}
+.stats{display:flex;gap:34px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.stats b{font:600 1.7rem "Cormorant Garamond",Georgia,serif;color:#e6cc90;display:block}
+.stats span{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.linen-edit{display:grid;grid-template-columns:1.1fr 1fr;border-radius:32px;overflow:hidden;margin-top:56px;background:linear-gradient(150deg,#13231d,#1d3a2d);color:#f4eee3;box-shadow:0 26px 54px rgba(19,35,29,.25)}
+.linen-edit .le-text{padding:clamp(30px,5vw,56px)}
+.linen-edit h2{font:600 clamp(2rem,4vw,3rem)/1.12 "Cormorant Garamond",Georgia,serif;color:#e6cc90;margin:.3em 0}
+.linen-edit p{line-height:1.7;opacity:.92}
+.linen-edit img,.linen-edit .img-fallback{width:100%;height:100%;min-height:340px;object-fit:cover}
+.ordering{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.sortbar{display:flex;justify-content:flex-end;margin:-12px 0 22px}
+.sortbar select{width:auto;border-radius:999px;padding:9px 16px}
+.bigfooter{background:radial-gradient(700px 300px at 50% 0%,rgba(230,204,144,.16),transparent 60%),linear-gradient(180deg,#13231d,#0b1611);color:#f4eee3;padding:60px clamp(20px,5vw,64px) 34px}
+.bigfooter .cols{max-width:1280px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:36px}
+.bigfooter h4{font:600 1.35rem "Cormorant Garamond",Georgia,serif;color:#e6cc90;margin:0 0 14px}
+.bigfooter a{display:block;color:#f4eee3;text-decoration:none;margin:8px 0;opacity:.9}
+.bigfooter p{line-height:1.7;opacity:.9}
+.bigfooter .join{display:flex;gap:8px}.bigfooter .join input{flex:1}
+.bigfooter .base{max-width:1280px;margin:38px auto 0;padding-top:20px;border-top:1px solid rgba(230,204,144,.3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.9}
+@media(max-width:860px){.linen-edit{grid-template-columns:1fr}.bigfooter .cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">Menswear in cotton-linen, heavy cotton, soft knit and indigo denim</div>
+<header><div class="header-in">
+<a class="logo" href="#/home"><span class="mark">AM</span>arabmasari</a>
+<nav>
+<a class="cart-btn" href="#/cart" style="text-decoration:none">Cart<span class="cart-count" id="cart-count">0</span></a>
+<a href="#/home" data-nav="home">Home</a><a href="#/tops" data-nav="tops">Tops</a>
+<a href="#/bottoms" data-nav="bottoms">Bottoms</a><a href="#/contact" data-nav="contact">Contact Us</a>
+</nav></div></header>
+<main class="wrap">
+
+<!-- HOME PAGE -->
+<section class="page" id="page-home">
+<section class="slider" id="hero-slider">
+<div class="slide on"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Linen-Shirt.png" alt="Linen Shirt">
+<div class="slide-in"><div class="kicker">Arab Masari &middot; Everyday Menswear</div>
+<h1>Linen, cut for warm days</h1><p>Breathable cotton-linen shirts and trousers for warm days and clean evenings.</p>
+<div class="actions"><a class="btn solid" href="#/tops">Shop tops</a><a class="btn light" href="#/bottoms">Shop bottoms</a></div></div></div>
+<div class="slide"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Dark-Denim-bottom.png" alt="Dark Denim">
+<div class="slide-in"><div class="kicker">Arab Masari &middot; Everyday Menswear</div>
+<h1>Indigo, stone and sand</h1><p>Denim and chinos in a calm, wearable palette.</p>
+<div class="actions"><a class="btn solid" href="#/tops">Shop tops</a><a class="btn light" href="#/bottoms">Shop bottoms</a></div></div></div>
+<div class="dots"><button class="on" data-slide="0" aria-label="Slide 1"></button><button data-slide="1" aria-label="Slide 2"></button></div>
+</section>
+<section class="hero"><div class="kicker">Arab Masari &middot; Everyday Menswear</div>
+<h1>Linen, cotton and denim for warm days</h1>
+<p>Breathable shirts, heavy cotton tees, soft knits and clean trousers — made to be worn often and kept for years.</p>
+<div class="actions"><a class="btn solid" href="#/tops">Shop tops</a><a class="btn light" href="#/bottoms">Shop bottoms</a></div><div class="stats"><div><b>8</b><span>pieces</span></div><div><b>4</b><span>fabrics</span></div><div><b>COD</b><span>available</span></div></div></section>
+<div class="trustbar">
+<div><b>Cash on delivery</b><span>Pay when your parcel arrives</span></div>
+<div><b>Easy size exchange</b><span>Size pasand na aye to exchange</span></div>
+<div><b>Nationwide delivery</b><span>Poore Pakistan mein delivery</span></div>
+<div><b>Order on WhatsApp</b><span>Message karke order confirm karein</span></div></div>
+<h2 class="section-title">Featured</h2><p style="text-align:center;color:#6b756d;margin-top:-8px">Start with the pieces people reach for first</p><div class="grid"><article class="card" data-cat="Shirts"><a class="img" href="#/product/linen-shirt"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Linen-Shirt.png" alt="Linen Shirt" loading="lazy"></a>
+<div class="card-body"><span class="cat">Shirts</span><h3><a href="#/product/linen-shirt">Linen Shirt</a></h3>
+<p class="desc">Breathable cotton-linen, relaxed collar.</p><div class="price">Rs. 1,800</div><div class="sizes">Sizes: S, M, L, XL &middot; Sand, White, Olive</div>
+<div class="actions"><button class="btn ghost" data-cart="65">Add to cart</button><button class="btn solid" data-order="65">Order now</button></div></div></article><article class="card" data-cat="Overshirts"><a class="img" href="#/product/overshirt-jacket"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Overshirt-Jacket.png" alt="Overshirt" loading="lazy"></a>
+<div class="card-body"><span class="cat">Overshirts</span><h3><a href="#/product/overshirt-jacket">Overshirt</a></h3>
+<p class="desc">Layering overshirt, matte finish.</p><div class="price">Price at order</div><div class="sizes">Sizes: S, M, L, XL &middot; Khaki, Black, Stone</div>
+<div class="actions"><button class="btn ghost" data-cart="67">Add to cart</button><button class="btn solid" data-order="67">Order now</button></div></div></article><article class="card" data-cat="Trousers"><a class="img" href="#/product/tailored-trousers"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Tailored-Trousers.png" alt="Tailored Trousers" loading="lazy"></a>
+<div class="card-body"><span class="cat">Trousers</span><h3><a href="#/product/tailored-trousers">Tailored Trousers</a></h3>
+<p class="desc">Clean tapered trousers.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Black, Stone, Navy</div>
+<div class="actions"><button class="btn ghost" data-cart="69">Add to cart</button><button class="btn solid" data-order="69">Order now</button></div></div></article><article class="card" data-cat="Denim"><a class="img" href="#/product/dark-denim"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Dark-Denim-bottom.png" alt="Dark Denim" loading="lazy"></a>
+<div class="card-body"><span class="cat">Denim</span><h3><a href="#/product/dark-denim">Dark Denim</a></h3>
+<p class="desc">Clean indigo denim, straight leg.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Indigo, Black, Stone</div>
+<div class="actions"><button class="btn ghost" data-cart="72">Add to cart</button><button class="btn solid" data-order="72">Order now</button></div></div></article></div>
+<div class="collection">
+<a href="#/tops"><small>The Collection</small><h3>Tops</h3><p>Linen shirts, relaxed tees, knit polos and overshirts for every kind of day.</p></a>
+<a href="#/bottoms"><small>The Collection</small><h3>Bottoms</h3><p>Tailored trousers, stone chinos, linen pants and dark denim with a clean line.</p></a></div>
+<section class="linen-edit"><div class="le-text"><div class="kicker">The linen edit</div>
+<h2>One fabric, two ways to wear it</h2>
+<p>Pair the Linen Shirt with the Relaxed Linen Pants for a complete, breathable look — light for warm days, polished for clean evenings.</p>
+<div class="actions" style="max-width:260px"><a class="btn solid" href="#/shop">Shop the edit</a></div></div>
+<img src="http://localhost/wordpress/wp-content/uploads/2026/12/Relaxed-Linen-Pants.png" alt="Relaxed Linen Pants"></section>
+<h2 class="section-title">Fabrics &amp; fit</h2>
+<div class="meta">
+<div><b>Cotton-linen</b>Light and breathable for warm days. The fabric of our Linen Shirt.</div>
+<div><b>Heavy cotton</b>A clean, weighty cotton with no loud branding. The Heavy Cotton Tee.</div>
+<div><b>Soft ribbed knit</b>A soft ribbed texture with a classic collar. The Knit Polo.</div>
+<div><b>Indigo denim</b>Clean indigo in a classic straight leg. The Dark Denim.</div></div>
+<h2 class="section-title">Ordering</h2><div class="ordering">
+<div class="meta" style="display:block"><div><b>Cash on delivery</b>Pay cash when your order arrives.</div></div>
+<div class="meta" style="display:block"><div><b>Easy size exchange</b>Size theek na ho to asani se exchange.</div></div>
+<div class="meta" style="display:block"><div><b>Order on WhatsApp</b>Message us and we will confirm your size, colour and address before dispatch.</div></div></div>
+<section class="hero" style="border-radius:44px;margin-top:56px"><div class="kicker">Ordering made simple</div>
+<h2>Order now, pay on delivery</h2><p>Choose your size and colour, place your order, and pay cash when your parcel arrives.</p>
+<div class="actions" style="max-width:300px"><a class="btn solid" href="#/tops">Shop now</a></div></section>
+</section>
+
+<!-- TOPS PAGE -->
+<section class="page" id="page-tops">
+<section class="hero page-hero"><div class="kicker">Arab Masari &middot; Tops</div><h1>Shirts, polos and knits</h1><p>Casual shirts, tees, polos and overshirts in breathable, premium fabrics.</p></section>
+<div class="filters"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="Shirts">Shirts</button><button class="chip" data-filter="Tees">Tees</button><button class="chip" data-filter="Overshirts">Overshirts</button><button class="chip" data-filter="Polos">Polos</button></div>
+<div class="sortbar"><select class="sort-select" aria-label="Sort products">
+<option value="default">Default sorting</option><option value="popularity">Sort by popularity</option>
+<option value="latest">Sort by latest</option><option value="price-low">Sort by price: low to high</option>
+<option value="price-high">Sort by price: high to low</option></select></div>
+<div class="grid"><article class="card" data-cat="Shirts"><a class="img" href="#/product/linen-shirt"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Linen-Shirt.png" alt="Linen Shirt" loading="lazy"></a>
+<div class="card-body"><span class="cat">Shirts</span><h3><a href="#/product/linen-shirt">Linen Shirt</a></h3>
+<p class="desc">Breathable cotton-linen, relaxed collar.</p><div class="price">Rs. 1,800</div><div class="sizes">Sizes: S, M, L, XL &middot; Sand, White, Olive</div>
+<div class="actions"><button class="btn ghost" data-cart="65">Add to cart</button><button class="btn solid" data-order="65">Order now</button></div></div></article><article class="card" data-cat="Tees"><a class="img" href="#/product/relaxed-tee"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Relaxed-Tee.png" alt="Heavy Cotton Tee" loading="lazy"></a>
+<div class="card-body"><span class="cat">Tees</span><h3><a href="#/product/relaxed-tee">Heavy Cotton Tee</a></h3>
+<p class="desc">Structured heavyweight cotton.</p><div class="price">Price at order</div><div class="sizes">Sizes: S, M, L, XL &middot; White, Black, Stone</div>
+<div class="actions"><button class="btn ghost" data-cart="66">Add to cart</button><button class="btn solid" data-order="66">Order now</button></div></div></article><article class="card" data-cat="Overshirts"><a class="img" href="#/product/overshirt-jacket"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Overshirt-Jacket.png" alt="Overshirt" loading="lazy"></a>
+<div class="card-body"><span class="cat">Overshirts</span><h3><a href="#/product/overshirt-jacket">Overshirt</a></h3>
+<p class="desc">Layering overshirt, matte finish.</p><div class="price">Price at order</div><div class="sizes">Sizes: S, M, L, XL &middot; Khaki, Black, Stone</div>
+<div class="actions"><button class="btn ghost" data-cart="67">Add to cart</button><button class="btn solid" data-order="67">Order now</button></div></div></article><article class="card" data-cat="Polos"><a class="img" href="#/product/knit-polo"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Knit-Polo.png" alt="Knit Polo" loading="lazy"></a>
+<div class="card-body"><span class="cat">Polos</span><h3><a href="#/product/knit-polo">Knit Polo</a></h3>
+<p class="desc">Soft knit, clean collar.</p><div class="price">Price at order</div><div class="sizes">Sizes: S, M, L, XL &middot; Navy, Cream, Olive</div>
+<div class="actions"><button class="btn ghost" data-cart="68">Add to cart</button><button class="btn solid" data-order="68">Order now</button></div></div></article></div></section>
+
+<!-- BOTTOMS PAGE -->
+<section class="page" id="page-bottoms">
+<section class="hero page-hero"><div class="kicker">Arab Masari &middot; Bottoms</div><h1>Trousers, chinos and denim</h1><p>Tailored trousers, chinos, linen pants and dark denim, cut to pair with every top.</p></section>
+<div class="filters"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="Trousers">Trousers</button><button class="chip" data-filter="Chinos">Chinos</button><button class="chip" data-filter="Linen">Linen</button><button class="chip" data-filter="Denim">Denim</button></div>
+<div class="sortbar"><select class="sort-select" aria-label="Sort products">
+<option value="default">Default sorting</option><option value="popularity">Sort by popularity</option>
+<option value="latest">Sort by latest</option><option value="price-low">Sort by price: low to high</option>
+<option value="price-high">Sort by price: high to low</option></select></div>
+<div class="grid"><article class="card" data-cat="Trousers"><a class="img" href="#/product/tailored-trousers"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Tailored-Trousers.png" alt="Tailored Trousers" loading="lazy"></a>
+<div class="card-body"><span class="cat">Trousers</span><h3><a href="#/product/tailored-trousers">Tailored Trousers</a></h3>
+<p class="desc">Clean tapered trousers.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Black, Stone, Navy</div>
+<div class="actions"><button class="btn ghost" data-cart="69">Add to cart</button><button class="btn solid" data-order="69">Order now</button></div></div></article><article class="card" data-cat="Chinos"><a class="img" href="#/product/stone-chinos"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Stone-Chinos.png" alt="Stone Chinos" loading="lazy"></a>
+<div class="card-body"><span class="cat">Chinos</span><h3><a href="#/product/stone-chinos">Stone Chinos</a></h3>
+<p class="desc">Everyday chinos, stone wash.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Stone, Khaki, Navy</div>
+<div class="actions"><button class="btn ghost" data-cart="70">Add to cart</button><button class="btn solid" data-order="70">Order now</button></div></div></article><article class="card" data-cat="Linen"><a class="img" href="#/product/relaxed-linen-pants"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Relaxed-Linen-Pants.png" alt="Relaxed Linen" loading="lazy"></a>
+<div class="card-body"><span class="cat">Linen</span><h3><a href="#/product/relaxed-linen-pants">Relaxed Linen</a></h3>
+<p class="desc">Airy linen, relaxed leg.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Sand, White, Olive</div>
+<div class="actions"><button class="btn ghost" data-cart="71">Add to cart</button><button class="btn solid" data-order="71">Order now</button></div></div></article><article class="card" data-cat="Denim"><a class="img" href="#/product/dark-denim"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Dark-Denim-bottom.png" alt="Dark Denim" loading="lazy"></a>
+<div class="card-body"><span class="cat">Denim</span><h3><a href="#/product/dark-denim">Dark Denim</a></h3>
+<p class="desc">Clean indigo denim, straight leg.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Indigo, Black, Stone</div>
+<div class="actions"><button class="btn ghost" data-cart="72">Add to cart</button><button class="btn solid" data-order="72">Order now</button></div></div></article></div></section>
+
+<!-- SHOP PAGE (all products) -->
+<section class="page" id="page-shop">
+<section class="hero page-hero"><div class="kicker">Arab Masari &middot; Shop</div><h1>The full collection</h1><p>All eight pieces — tops and bottoms, made to pair.</p></section>
+<div class="grid"><article class="card" data-cat="Shirts"><a class="img" href="#/product/linen-shirt"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Linen-Shirt.png" alt="Linen Shirt" loading="lazy"></a>
+<div class="card-body"><span class="cat">Shirts</span><h3><a href="#/product/linen-shirt">Linen Shirt</a></h3>
+<p class="desc">Breathable cotton-linen, relaxed collar.</p><div class="price">Rs. 1,800</div><div class="sizes">Sizes: S, M, L, XL &middot; Sand, White, Olive</div>
+<div class="actions"><button class="btn ghost" data-cart="65">Add to cart</button><button class="btn solid" data-order="65">Order now</button></div></div></article><article class="card" data-cat="Tees"><a class="img" href="#/product/relaxed-tee"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Relaxed-Tee.png" alt="Heavy Cotton Tee" loading="lazy"></a>
+<div class="card-body"><span class="cat">Tees</span><h3><a href="#/product/relaxed-tee">Heavy Cotton Tee</a></h3>
+<p class="desc">Structured heavyweight cotton.</p><div class="price">Price at order</div><div class="sizes">Sizes: S, M, L, XL &middot; White, Black, Stone</div>
+<div class="actions"><button class="btn ghost" data-cart="66">Add to cart</button><button class="btn solid" data-order="66">Order now</button></div></div></article><article class="card" data-cat="Overshirts"><a class="img" href="#/product/overshirt-jacket"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Overshirt-Jacket.png" alt="Overshirt" loading="lazy"></a>
+<div class="card-body"><span class="cat">Overshirts</span><h3><a href="#/product/overshirt-jacket">Overshirt</a></h3>
+<p class="desc">Layering overshirt, matte finish.</p><div class="price">Price at order</div><div class="sizes">Sizes: S, M, L, XL &middot; Khaki, Black, Stone</div>
+<div class="actions"><button class="btn ghost" data-cart="67">Add to cart</button><button class="btn solid" data-order="67">Order now</button></div></div></article><article class="card" data-cat="Polos"><a class="img" href="#/product/knit-polo"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Knit-Polo.png" alt="Knit Polo" loading="lazy"></a>
+<div class="card-body"><span class="cat">Polos</span><h3><a href="#/product/knit-polo">Knit Polo</a></h3>
+<p class="desc">Soft knit, clean collar.</p><div class="price">Price at order</div><div class="sizes">Sizes: S, M, L, XL &middot; Navy, Cream, Olive</div>
+<div class="actions"><button class="btn ghost" data-cart="68">Add to cart</button><button class="btn solid" data-order="68">Order now</button></div></div></article><article class="card" data-cat="Trousers"><a class="img" href="#/product/tailored-trousers"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Tailored-Trousers.png" alt="Tailored Trousers" loading="lazy"></a>
+<div class="card-body"><span class="cat">Trousers</span><h3><a href="#/product/tailored-trousers">Tailored Trousers</a></h3>
+<p class="desc">Clean tapered trousers.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Black, Stone, Navy</div>
+<div class="actions"><button class="btn ghost" data-cart="69">Add to cart</button><button class="btn solid" data-order="69">Order now</button></div></div></article><article class="card" data-cat="Chinos"><a class="img" href="#/product/stone-chinos"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Stone-Chinos.png" alt="Stone Chinos" loading="lazy"></a>
+<div class="card-body"><span class="cat">Chinos</span><h3><a href="#/product/stone-chinos">Stone Chinos</a></h3>
+<p class="desc">Everyday chinos, stone wash.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Stone, Khaki, Navy</div>
+<div class="actions"><button class="btn ghost" data-cart="70">Add to cart</button><button class="btn solid" data-order="70">Order now</button></div></div></article><article class="card" data-cat="Linen"><a class="img" href="#/product/relaxed-linen-pants"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Relaxed-Linen-Pants.png" alt="Relaxed Linen" loading="lazy"></a>
+<div class="card-body"><span class="cat">Linen</span><h3><a href="#/product/relaxed-linen-pants">Relaxed Linen</a></h3>
+<p class="desc">Airy linen, relaxed leg.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Sand, White, Olive</div>
+<div class="actions"><button class="btn ghost" data-cart="71">Add to cart</button><button class="btn solid" data-order="71">Order now</button></div></div></article><article class="card" data-cat="Denim"><a class="img" href="#/product/dark-denim"><img src="http://localhost/wordpress/wp-content/uploads/2026/12/Dark-Denim-bottom.png" alt="Dark Denim" loading="lazy"></a>
+<div class="card-body"><span class="cat">Denim</span><h3><a href="#/product/dark-denim">Dark Denim</a></h3>
+<p class="desc">Clean indigo denim, straight leg.</p><div class="price">Price at order</div><div class="sizes">Sizes: 30, 32, 34, 36 &middot; Indigo, Black, Stone</div>
+<div class="actions"><button class="btn ghost" data-cart="72">Add to cart</button><button class="btn solid" data-order="72">Order now</button></div></div></article></div></section>
+
+<!-- PRODUCT PAGE -->
+<section class="page" id="page-product"><div id="product-body"></div>
+<h2 class="section-title">You may also like</h2><div class="grid" id="related-grid"></div></section>
+
+<!-- CONTACT PAGE -->
+<section class="page" id="page-contact">
+<section class="hero page-hero"><div class="kicker">Arab Masari &middot; Contact</div><h1>Talk to us</h1><p>Questions about size, fabric or your order? Message us and we will reply the same day.</p></section>
+<div class="contact">
+<aside class="info"><h3>Contact details</h3>
+<p><b>WhatsApp:</b> +92 300 0000000<br><b>Phone:</b> +92 300 0000000<br><b>Email:</b> hello@example.com<br><b>Hours:</b> Mon–Sat, 10am–8pm PKT<br><b>Studio:</b> By appointment — message us for the address.</p><div class="actions"><a class="btn solid" href="#/contact">Message on WhatsApp</a><a class="btn light" href="#/contact">Call us</a><a class="btn light" href="#/contact">Email us</a></div></aside>
+<form class="panel" id="contact-form">
+<label>Full name *<input name="name" required autocomplete="name"></label>
+<label>Phone / WhatsApp number *<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>Subject<select name="subject"><option>Order enquiry</option><option>Size help</option><option>Delivery question</option><option>Exchange / return</option><option>Other</option></select></label>
+<label>Message *<textarea name="message" rows="5" required></textarea></label>
+<p class="msg" id="contact-msg" role="alert"></p>
+<button class="btn solid" type="submit">Send message</button></form></div></section>
+
+<!-- CART PAGE -->
+<section class="page" id="page-cart">
+<section class="hero page-hero"><div class="kicker">Arab Masari &middot; Cart</div><h1>Your cart</h1><p>Apne selected pieces check karein, phir checkout par order place karein.</p></section>
+<div id="cart-items"></div><div id="cart-summary" style="margin-top:22px"></div></section>
+
+<!-- CHECKOUT PAGE -->
+<section class="page" id="page-checkout">
+<section class="hero page-hero"><div class="kicker">Arab Masari &middot; Checkout</div><h1>Checkout</h1><p>Details bharein aur Cash on Delivery par order place karein.</p></section>
+<div class="contact">
+<aside class="info"><h3>Your order</h3><div id="checkout-items" style="line-height:2"></div></aside>
+<form class="panel" id="checkout-form" novalidate>
+<div class="row"><label>Full name *<input name="name" required autocomplete="name"></label>
+<label>Phone / WhatsApp *<input name="phone" type="tel" required autocomplete="tel"></label></div>
+<div class="row"><label>City *<input name="city" required></label>
+<label>Email (optional)<input name="email" type="email" autocomplete="email"></label></div>
+<label>Delivery address *<textarea name="address" rows="2" required></textarea></label>
+<label>Note (optional)<input name="note"></label>
+<p class="msg" id="checkout-msg" role="alert"></p>
+<button class="btn solid" type="submit" style="padding:14px">Place order</button></form></div></section>
+
+<!-- WORDPRESS PLUGIN (included in this file) -->
+<div class="plugin-bar"><div>
+<h3>WordPress Plugin bhi isi file mein hai</h3>
+<p>Arab Masari Store Pages plugin v1.3.0 — Home, Tops, Bottoms, Product, Contact, Cart pages, premium look aur Order Now system ke saath. Download karke WordPress mein Plugins &gt; Add New Plugin &gt; Upload Plugin se install karein.</p></div>
+<a class="btn solid" download="arabmasari-store-pages.zip" href="data:application/zip;base64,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">Plugin download karein</a></div>
+</main>
+
+<footer class="bigfooter"><div class="cols">
+<div><div style="font:600 1.9rem 'Cormorant Garamond',Georgia,serif;color:#e6cc90">arabmasari</div>
+<p>Everyday menswear in cotton-linen, heavy cotton, soft knit and indigo denim. Designed to be worn often and kept for years.</p></div>
+<div><h4>Explore</h4><a href="#/home">Home</a><a href="#/shop">Shop</a><a href="#/tops">Tops</a><a href="#/bottoms">Bottoms</a><a href="#/product/linen-shirt">Product</a><a href="#/contact">Contact Us</a><a href="#/cart">Cart</a><a href="#/checkout">Checkout</a></div>
+<div><h4>Visit</h4><p>By appointment<br>WhatsApp / phone / email<br>Mon–Sat, 10am–8pm PKT</p></div>
+<div><h4>The edit</h4><p>Naye pieces aur offers ki khabar sab se pehle payein.</p>
+<form class="join" id="join-form"><input type="email" placeholder="Email address" required aria-label="Email address"><button class="btn solid" type="submit">Join</button></form></div>
+</div><div class="base"><span>© 2026 Arab Masari. All rights reserved.</span><span>Cash on delivery · Easy size exchange</span></div></footer>
+
+<div class="modal" id="order-modal" role="dialog" aria-modal="true"><div class="modal-box">
+<div class="modal-head"><div><h3 id="order-title">Order now</h3>
+<p style="color:#6b756d;margin:6px 0 0">Cash on Delivery &middot; Details bharein, hum call karke confirm karenge.</p></div>
+<button class="x" type="button" onclick="closeModal('order-modal')" aria-label="Close">&times;</button></div>
+<form id="order-form" class="panel" style="border:0;padding:18px 0 0" novalidate>
+<div><div class="label">Size</div><div class="opts" data-kind="size"></div></div>
+<div><div class="label">Colour</div><div class="opts" data-kind="colour"></div></div>
+<label>Quantity<input type="number" name="qty" value="1" min="1" max="20"></label>
+
+<div class="row"><label>Full name *<input name="name" required autocomplete="name"></label>
+<label>Phone / WhatsApp *<input name="phone" type="tel" required autocomplete="tel"></label></div>
+<div class="row"><label>City *<input name="city" required></label>
+<label>Email (optional)<input name="email" type="email" autocomplete="email"></label></div>
+<label>Delivery address *<textarea name="address" rows="2" required></textarea></label>
+<label>Note (optional)<input name="note"></label>
+<p class="msg" id="order-msg" role="alert"></p>
+<button class="btn solid" type="submit" style="padding:14px">Place order</button>
+</form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const PRODUCTS={"65": {"id": 65, "slug": "linen-shirt", "name": "Linen Shirt", "type": "tops", "cat": "Shirts", "img": "Linen-Shirt.png", "price": "Rs. 1,800", "amount": 1800, "fabric": "Cotton-linen", "fit": "Slim fit", "colors": ["Sand", "White", "Olive"], "desc": "Breathable cotton-linen, relaxed collar.", "sizes": ["S", "M", "L", "XL"], "imgUrl": "http://localhost/wordpress/wp-content/uploads/2026/12/Linen-Shirt.png"}, "66": {"id": 66, "slug": "relaxed-tee", "name": "Heavy Cotton Tee", "type": "tops", "cat": "Tees", "img": "Relaxed-Tee.png", "price": "Price at order", "amount": 0, "fabric": "Heavy cotton", "fit": "Relaxed fit", "colors": ["White", "Black", "Stone"], "desc": "Structured heavyweight cotton.", "sizes": ["S", "M", "L", "XL"], "imgUrl": "http://localhost/wordpress/wp-content/uploads/2026/12/Relaxed-Tee.png"}, "67": {"id": 67, "slug": "overshirt-jacket", "name": "Overshirt", "type": "tops", "cat": "Overshirts", "img": "Overshirt-Jacket.png", "price": "Price at order", "amount": 0, "fabric": "Structured cotton", "fit": "Regular fit", "colors": ["Khaki", "Black", "Stone"], "desc": "Layering overshirt, matte finish.", "sizes": ["S", "M", "L", "XL"], "imgUrl": "http://localhost/wordpress/wp-content/uploads/2026/12/Overshirt-Jacket.png"}, "68": {"id": 68, "slug": "knit-polo", "name": "Knit Polo", "type": "tops", "cat": "Polos", "img": "Knit-Polo.png", "price": "Price at order", "amount": 0, "fabric": "Soft ribbed knit", "fit": "Regular fit", "colors": ["Navy", "Cream", "Olive"], "desc": "Soft knit, clean collar.", "sizes": ["S", "M", "L", "XL"], "imgUrl": "http://localhost/wordpress/wp-content/uploads/2026/12/Knit-Polo.png"}, "69": {"id": 69, "slug": "tailored-trousers", "name": "Tailored Trousers", "type": "bottoms", "cat": "Trousers", "img": "Tailored-Trousers.png", "price": "Price at order", "amount": 0, "fabric": "Tailored suiting", "fit": "Slim, tapered", "colors": ["Black", "Stone", "Navy"], "desc": "Clean tapered trousers.", "sizes": ["30", "32", "34", "36"], "imgUrl": "http://localhost/wordpress/wp-content/uploads/2026/12/Tailored-Trousers.png"}, "70": {"id": 70, "slug": "stone-chinos", "name": "Stone Chinos", "type": "bottoms", "cat": "Chinos", "img": "Stone-Chinos.png", "price": "Price at order", "amount": 0, "fabric": "Cotton twill", "fit": "Slim fit", "colors": ["Stone", "Khaki", "Navy"], "desc": "Everyday chinos, stone wash.", "sizes": ["30", "32", "34", "36"], "imgUrl": "http://localhost/wordpress/wp-content/uploads/2026/12/Stone-Chinos.png"}, "71": {"id": 71, "slug": "relaxed-linen-pants", "name": "Relaxed Linen", "type": "bottoms", "cat": "Linen", "img": "Relaxed-Linen-Pants.png", "price": "Price at order", "amount": 0, "fabric": "Linen blend", "fit": "Relaxed, wide", "colors": ["Sand", "White", "Olive"], "desc": "Airy linen, relaxed leg.", "sizes": ["30", "32", "34", "36"], "imgUrl": "http://localhost/wordpress/wp-content/uploads/2026/12/Relaxed-Linen-Pants.png"}, "72": {"id": 72, "slug": "dark-denim", "name": "Dark Denim", "type": "bottoms", "cat": "Denim", "img": "Dark-Denim-bottom.png", "price": "Price at order", "amount": 0, "fabric": "Indigo denim", "fit": "Straight leg", "colors": ["Indigo", "Black", "Stone"], "desc": "Clean indigo denim, straight leg.", "sizes": ["30", "32", "34", "36"], "imgUrl": "http://localhost/wordpress/wp-content/uploads/2026/12/Dark-Denim-bottom.png"}};
+const bySlug={};Object.values(PRODUCTS).forEach(p=>bySlug[p.slug]=p);
+let cart=[];try{cart=JSON.parse(localStorage.getItem('arabmasari-cart')||'[]')}catch(e){cart=[]}
+let current=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function saveCart(){try{localStorage.setItem('arabmasari-cart',JSON.stringify(cart))}catch(e){} $('#cart-count').textContent=cart.reduce((a,i)=>a+i.qty,0)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2400)}
+function addToCart(id,size,colour,qty){const p=PRODUCTS[id];size=size||p.sizes[2]||p.sizes[0];colour=colour||p.colors[0];qty=qty||1;
+ const found=cart.find(i=>i.id==id&&i.size===size&&i.colour===colour);
+ if(found)found.qty+=qty;else cart.push({id:+id,size,colour,qty});
+ saveCart();toast(p.name+' cart mein add ho gaya ✓')}
+function fillOpts(scope,kind,values){const box=document.querySelector(scope+' .opts[data-kind="'+kind+'"]');if(!box)return;box.innerHTML='';
+ values.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(i===0?' on':'');b.textContent=v;
+ b.onclick=()=>{box.querySelectorAll('.opt').forEach(o=>o.classList.remove('on'));b.classList.add('on')};box.appendChild(b)})}
+function chosen(scope,kind){const el=document.querySelector(scope+' .opts[data-kind="'+kind+'"] .opt.on');return el?el.textContent.trim():''}
+function openOrder(id){const p=PRODUCTS[id];if(!p)return;current=p;$('#order-title').textContent='Order: '+p.name;
+ fillOpts('#order-modal','size',p.sizes);fillOpts('#order-modal','colour',p.colors);$('#order-msg').textContent='';
+ $('#order-modal').classList.add('on');document.body.style.overflow='hidden'}
+function closeModal(id){$('#'+id).classList.remove('on');document.body.style.overflow=''}
+function money(n){return 'Rs. '+n.toLocaleString('en-PK')}
+function cartTotals(){let total=0,unknown=false;cart.forEach(i=>{const p=PRODUCTS[i.id];if(p.amount)total+=p.amount*i.qty;else unknown=true});return{total,unknown}}
+function renderCart(){const box=$('#cart-items');
+ if(!cart.length){box.innerHTML='<div class="empty"><h3 style="font:600 1.8rem Cormorant Garamond,Georgia,serif;color:var(--pine)">Cart abhi khali hai</h3><p>Kuch pasand karein aur Add to cart dabayein.</p><a class="btn solid" href="#/tops" style="display:inline-block;flex:none;padding:1em 2em">Shop tops</a></div>';$('#cart-summary').innerHTML='';return}
+ box.innerHTML=cart.map((i,idx)=>{const p=PRODUCTS[i.id];return `<div class="cart-item"><img src="${p.imgUrl}" alt="${p.name}">
+ <div><h4>${p.name}</h4><div class="sizes">Size ${i.size} &middot; ${i.colour}</div><div class="price">${p.price}</div>
+ <div style="margin-top:8px"><span class="qty"><button data-dec="${idx}">−</button><b>${i.qty}</b><button data-inc="${idx}">+</button></span>
+ <button class="remove" data-remove="${idx}">Remove</button></div></div>
+ <div class="cart-side price">${p.amount?money(p.amount*i.qty):'Price at order'}</div></div>`}).join('');
+ const t=cartTotals();
+ $('#cart-summary').innerHTML=`<div class="summary"><h3 style="font:600 1.6rem Cormorant Garamond,Georgia,serif;color:var(--pine);margin:0 0 8px">Order summary</h3>
+ Items: ${cart.reduce((a,i)=>a+i.qty,0)}<br>Subtotal: <b>${t.total?money(t.total):'—'}</b>${t.unknown?'<br><span class="sizes">Kuch items ki price order par confirm hogi.</span>':''}
+ <br>Delivery: order par confirm hogi<br>Payment: <b>Cash on Delivery</b>
+ <div class="actions"><a class="btn solid" href="#/checkout">Checkout</a></div></div>`}
+function renderCheckout(){const box=$('#checkout-items');const t=cartTotals();
+ box.innerHTML=cart.length?cart.map(i=>{const p=PRODUCTS[i.id];return `<div>${p.name} — Size ${i.size}, ${i.colour} × ${i.qty} <b style="float:right">${p.amount?money(p.amount*i.qty):'Price at order'}</b></div>`}).join('')+
+ `<hr style="border:0;border-top:1px solid #e7ddc8">Subtotal: <b>${t.total?money(t.total):'—'}</b><br>Delivery: order par confirm hogi<br>Payment: <b>Cash on Delivery</b>`
+ :'<p>Cart khali hai. Pehle kuch add karein.</p>'}
+function renderProduct(slug){const p=bySlug[slug]||PRODUCTS[65];current=p;
+ $('#product-body').innerHTML=`<div class="crumbs"><a href="#/home">Home</a> / <a href="#/${p.type}">${p.type==='tops'?'Tops':'Bottoms'}</a> / ${p.name}</div>
+ <div class="detail"><img class="detail-img" src="${p.imgUrl}" alt="${p.name}">
+ <div><span class="cat">${p.cat}</span><h1>${p.name}</h1><p class="desc" style="font-size:1.02rem">${p.desc}</p>
+ <div class="price" style="font-size:1.5rem;margin:16px 0">${p.price}</div>
+ <div class="label">Size</div><div class="opts" data-kind="size" style="margin-bottom:16px"></div>
+ <div class="label">Colour</div><div class="opts" data-kind="colour" style="margin-bottom:16px"></div>
+ <label style="max-width:160px">Quantity<input type="number" id="detail-qty" value="1" min="1" max="20"></label>
+ <div class="actions" style="margin-top:20px"><button class="btn ghost" id="detail-cart">Add to cart</button>
+ <button class="btn solid" data-order="${p.id}">Order now</button></div>
+ <div class="meta" style="margin-top:26px"><div><b>Fabric</b>${p.fabric}</div><div><b>Fit</b>${p.fit}</div>
+ <div><b>Care</b>Machine wash cold, hang dry</div><div><b>Delivery</b>Cash on delivery, nationwide</div></div></div></div>`;
+ fillOpts('#page-product','size',p.sizes);fillOpts('#page-product','colour',p.colors);
+ $('#detail-cart').onclick=()=>addToCart(p.id,chosen('#page-product','size'),chosen('#page-product','colour'),Math.max(1,+$('#detail-qty').value||1));
+ const rel=Object.values(PRODUCTS).filter(x=>x.type===p.type&&x.id!==p.id);
+ $('#related-grid').innerHTML=rel.map(x=>`<article class="card"><a class="img" href="#/product/${x.slug}"><img src="${x.imgUrl}" alt="${x.name}" loading="lazy"></a>
+ <div class="card-body"><span class="cat">${x.cat}</span><h3><a href="#/product/${x.slug}">${x.name}</a></h3><div class="price">${x.price}</div>
+ <div class="actions"><button class="btn ghost" data-cart="${x.id}">Add to cart</button><button class="btn solid" data-order="${x.id}">Order now</button></div></div></article>`).join('')}
+function route(){let h=(location.hash||'#/home').replace(/^#\/?/,'');let parts=h.split('/');let page=parts[0]||'home';
+ if(page==='product'){renderProduct(parts[1]);}
+ if(!['home','tops','bottoms','product','contact','cart','checkout','shop'].includes(page))page='home';
+ $$('.page').forEach(p=>p.classList.toggle('on',p.id==='page-'+page));
+ $$('nav a[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===page||(page==='product'&&a.dataset.nav===(current?current.type:''))));
+ if(page==='cart')renderCart(); if(page==='checkout')renderCheckout();
+ document.title='Arab Masari | '+page.charAt(0).toUpperCase()+page.slice(1);
+ window.scrollTo({top:0,behavior:'instant'})}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+ const order=e.target.closest('[data-order]');if(order){openOrder(order.dataset.order);return}
+ const add=e.target.closest('[data-cart]');if(add){addToCart(add.dataset.cart);return}
+ const inc=e.target.closest('[data-inc]');if(inc){cart[+inc.dataset.inc].qty++;saveCart();renderCart();return}
+ const dec=e.target.closest('[data-dec]');if(dec){const i=+dec.dataset.dec;cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);saveCart();renderCart();return}
+ const rem=e.target.closest('[data-remove]');if(rem){cart.splice(+rem.dataset.remove,1);saveCart();renderCart();return}
+});
+$$('.filters').forEach(bar=>bar.addEventListener('click',e=>{const btn=e.target.closest('.chip');if(!btn)return;
+ bar.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));btn.classList.add('on');
+ const f=btn.dataset.filter;bar.closest('.page').querySelectorAll('.card[data-cat]').forEach(card=>card.style.display=(f==='all'||card.dataset.cat===f)?'':'none')}));
+function validOrder(f){const v=n=>f.querySelector('[name="'+n+'"]').value.trim();
+ return v('name')&&v('phone').replace(/\D/g,'').length>=7&&v('city')&&v('address').length>=8}
+$('#order-form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=n=>f.querySelector('[name="'+n+'"]').value.trim(),msg=$('#order-msg');
+ if(!validOrder(f)){msg.className='msg err';msg.textContent='Baraye meharbani naam, sahi phone number, city aur mukammal address likhein.';return}
+ const no='AM-'+Math.floor(1000+Math.random()*9000);
+ msg.className='msg ok';msg.textContent='Shukriya '+v('name')+'! Order '+no+' note ho gaya hai: '+current.name+', Size '+chosen('#order-modal','size')+', Colour '+chosen('#order-modal','colour')+', Quantity '+v('qty')+'. Cash on Delivery — hum call karke confirm karenge.';f.reset()});
+$('#checkout-form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=n=>f.querySelector('[name="'+n+'"]').value.trim(),msg=$('#checkout-msg');
+ if(!cart.length){msg.className='msg err';msg.textContent='Cart khali hai, pehle kuch add karein.';return}
+ if(!validOrder(f)){msg.className='msg err';msg.textContent='Baraye meharbani naam, sahi phone number, city aur mukammal address likhein.';return}
+ const no='AM-'+Math.floor(1000+Math.random()*9000);
+ msg.className='msg ok';msg.textContent='Shukriya '+v('name')+'! Aapka order '+no+' place ho gaya hai. Cash on Delivery — hum call karke confirm karenge.';
+ cart=[];saveCart();renderCheckout();f.reset()});
+$('#contact-form').addEventListener('submit',e=>{e.preventDefault();$('#contact-msg').className='msg ok';
+ $('#contact-msg').textContent='Shukriya! Aapka message note ho gaya hai. Hum jald rabta karenge.';e.target.reset()});
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>closeModal(m.id))});
+document.addEventListener('error',function(e){var img=e.target;if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;
+ img.dataset.fallback='1';var d=document.createElement('span');d.className='img-fallback';
+ d.innerHTML='<small>Arab Masari</small><b></b>';d.querySelector('b').textContent=img.alt||'Arab Masari';img.replaceWith(d)},true);
+
+// Hero slider
+(function(){const slides=$$('#hero-slider .slide'),dots=$$('#hero-slider .dots button');if(!slides.length)return;let cur=0;
+function go(i){cur=(i+slides.length)%slides.length;slides.forEach((sl,j)=>sl.classList.toggle('on',j===cur));dots.forEach((d,j)=>d.classList.toggle('on',j===cur))}
+dots.forEach(d=>d.onclick=()=>go(+d.dataset.slide));setInterval(()=>go(cur+1),5000)})();
+// Sorting
+$$('.sort-select').forEach(sel=>sel.addEventListener('change',()=>{const grid=sel.closest('.page').querySelector('.grid');if(!grid)return;
+ const cards=[...grid.querySelectorAll('.card')];const price=c=>{const t=c.querySelector('.price').textContent.replace(/[^0-9]/g,'');return t?+t:0};
+ const name=c=>c.querySelector('h3').textContent.trim();
+ if(sel.value==='price-low')cards.sort((a,b)=>price(a)-price(b));
+ else if(sel.value==='price-high')cards.sort((a,b)=>price(b)-price(a));
+ else if(sel.value==='latest'||sel.value==='popularity')cards.sort((a,b)=>name(a).localeCompare(name(b)));
+ cards.forEach(c=>grid.appendChild(c))}));
+const joinForm=$('#join-form');if(joinForm)joinForm.addEventListener('submit',e=>{e.preventDefault();toast('Shukriya! Aap The edit mein shamil ho gaye hain ✓');e.target.reset()});
+saveCart();route();
+</script>
+</body></html>
